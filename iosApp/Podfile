@@ -1,5 +1,26 @@
+flutter_application_path = '/Users/fauzanakmalmahdi/Documents/Main/Flutter Project/konnek_native_core'
+load File.join(flutter_application_path, '.ios', 'Flutter', 'podhelper.rb')
+
 target 'iosApp' do
   use_frameworks!
   platform :ios, '16.0'
   pod 'shared', :path => '../shared'
+  
+  # Flutter Module Configuration
+  install_all_flutter_pods(flutter_application_path)
+end
+
+post_install do |installer|
+  flutter_post_install(installer) if defined?(flutter_post_install)
+  installer.pods_project.targets.each do |target|
+   flutter_additional_ios_build_settings(target)
+   target.build_configurations.each do |config|
+         config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+           '$(inherited)',
+           'PERMISSION_MICROPHONE=1',
+           'PERMISSION_CAMERA=1',
+           'PERMISSION_PHOTOS=1',
+         ]
+       end
+ end
 end

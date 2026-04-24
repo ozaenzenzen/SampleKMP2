@@ -16,6 +16,12 @@
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
+	<key>NSBonjourServices</key>
+    <array>
+    	<string>_dartobservatory._tcp</string>
+    </array>
+	<key>NSLocalNetworkUsageDescription</key>
+    <string>This app needs local network access for debugging and communication.</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>LSRequiresIPhoneOS</key>

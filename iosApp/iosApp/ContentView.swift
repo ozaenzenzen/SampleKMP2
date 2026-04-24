@@ -1,11 +1,22 @@
 import SwiftUI
 import shared
+import KonnekNativeIos
 
 struct ContentView: View {
 	let greet = Greeting().greet()
 
 	var body: some View {
-		Text(greet)
+        VStack {
+            Image(systemName: "globe")
+                .imageScale(.large)
+                .foregroundStyle(.tint)
+            Text(greet)
+            Button("Tap me") {
+                print("Button tapped!")
+                KonnekNative.shared.floatingButtonTapped();
+            }
+        }
+        .padding()
 	}
 }
 
